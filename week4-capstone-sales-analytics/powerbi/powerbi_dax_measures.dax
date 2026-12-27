@@ -1,0 +1,56 @@
+// =========================================================================
+// Power BI DAX Measures — Week 4 Capstone Sales & Profitability Dashboard
+// Import table name assumed: 'powerbi_sales_data'
+// Create a blank Measure Table (Modeling > New Table > _Measures = {1})
+// =========================================================================
+
+Total Net Sales = SUM(powerbi_sales_data[Sales])
+
+Total Gross Sales = SUM(powerbi_sales_data[Gross Sales])
+
+Total Discounts = SUM(powerbi_sales_data[Discounts])
+
+Total COGS = SUM(powerbi_sales_data[COGS])
+
+Total Profit = SUM(powerbi_sales_data[Profit])
+
+Total Units Sold = SUM(powerbi_sales_data[Units Sold])
+
+Total Orders = COUNTROWS(powerbi_sales_data)
+
+Avg Sales per Order =
+DIVIDE([Total Net Sales], [Total Orders], 0)
+
+Avg Units per Order =
+DIVIDE([Total Units Sold], [Total Orders], 0)
+
+Profit Margin % =
+DIVIDE([Total Profit], [Total Net Sales], 0)
+
+Discount Rate % =
+DIVIDE([Total Discounts], [Total Gross Sales], 0)
+
+Loss-Making Orders =
+CALCULATE(
+    COUNTROWS(powerbi_sales_data),
+    powerbi_sales_data[Profit] < 0
+)
+
+Total Loss Amount =
+CALCULATE(
+    SUM(powerbi_sales_data[Profit]),
+    powerbi_sales_data[Profit] < 0
+)
+
+Enterprise Profit =
+CALCULATE(
+    [Total Profit],
+    powerbi_sales_data[Segment] = "Enterprise"
+)
+
+Sales Share % =
+DIVIDE(
+    [Total Net Sales],
+    CALCULATE([Total Net Sales], ALL(powerbi_sales_data)),
+    0
+)
